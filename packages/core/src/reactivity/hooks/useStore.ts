@@ -103,11 +103,12 @@ export function useStore<T>(
    * @param newValue New store value.
    */
   const write = (newValue: T | ((prev: T) => T)) => {
+    const prev = value;
     value =
       typeof newValue === "function"
         ? (newValue as (prev: T) => T)(value)
         : newValue;
-    if (value !== newValue) {
+    if (value !== prev) {
       subscribers.forEach((effect) => scheduleEffect(effect));
     }
   };
